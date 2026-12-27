@@ -1,250 +1,311 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Min Kaung Htet | Senior Backend Engineer, Fintech</title>
+    <meta name="description" content="Senior backend engineer building payment, lending and stablecoin systems for a digital bank with NestJS and Node.js. Based in Chiang Mai, open to Bangkok hybrid or remote roles." />
+    <link rel="canonical" href="https://kaunghtett.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kaunghtett.github.io/" />
+    <meta property="og:title" content="Min Kaung Htet | Senior Backend Engineer, Fintech" />
+    <meta property="og:description" content="Payment, lending and stablecoin systems for a digital bank, built with NestJS and Node.js." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f45c4'/><path d='M8 23V9l8 9 8-9v14' fill='none' stroke='white' stroke-width='3.2'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"
-      integrity="sha512-Eak/29OTpb36LLo2r47IpVzPBLXnAMPAVypbSZiZ4Qkf8p/7S/XRG5xp7OKWPPYfJT6metI+IORkR5G8F900+g=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"
-      integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
-      integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              secondary: "#F2F2F2",
-              aquaLight: "#ADD8E6",
-            },
-          },
-        },
-      };
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      * {
-        padding: 0;
-        margin: 0;
-        box-sizing: border-box;
+      :root {
+        --paper: #f5f7fa;
+        --panel: #ffffff;
+        --ink: #131c2e;
+        --soft: #4b576c;
+        --line: #d5dbe5;
+        --accent: #1f45c4;
+        --on-accent: #ffffff;
+        --ok: #1b7a4b;
+        color-scheme: light;
       }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0f1522;
+          --panel: #172033;
+          --ink: #e8ecf4;
+          --soft: #a7b2c6;
+          --line: #2c3850;
+          --accent: #93acff;
+          --on-accent: #0f1522;
+          --ok: #6fd3a0;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
       body {
-        font-family: "Playfair Display", serif;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 1.0625rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
       }
-      .hero {
-        clip-path: polygon(0 0, 100% 0, 100% 65%, 0 85%);
+      a { color: var(--accent); text-underline-offset: 0.2em; }
+      a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+      ul { padding: 0; list-style: none; }
+      .wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+
+      header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+      header .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
+      .name { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
+      header nav { display: flex; gap: 1.5rem; }
+      header nav a { color: var(--soft); text-decoration: none; }
+      header nav a:hover { color: var(--accent); }
+
+      .btn { display: inline-block; padding: 0.7rem 1.2rem; border: 1px solid var(--accent); border-radius: 6px; font-weight: 600; text-decoration: none; }
+      .btn.main { background: var(--accent); color: var(--on-accent); }
+      .btn:hover { text-decoration: underline; }
+
+      .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.5rem; align-items: center; padding-block: 5rem; }
+      h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+      .hero p { max-width: 36rem; margin-top: 1.5rem; color: var(--soft); font-size: 1.15rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+      .hero .open { font-size: 1rem; margin-top: 1.25rem; color: var(--ink); }
+
+      figure { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem 1.5rem; }
+      figcaption { color: var(--soft); font-size: 0.95rem; line-height: 1.5; }
+      figcaption strong { display: block; color: var(--ink); font-size: 1.05rem; }
+      .log { margin-top: 1.1rem; }
+      .log li { position: relative; padding: 0 0 1rem 1.6rem; }
+      .log li:last-child { padding-bottom: 0; }
+      .log li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--ok); }
+      .log li:not(:last-child)::after { content: ""; position: absolute; left: 0.3rem; top: 1.3rem; bottom: -0.3rem; width: 1px; background: var(--line); }
+      .log code { font: 500 0.92rem/1.5 "IBM Plex Mono", ui-monospace, monospace; display: block; }
+      .log span { color: var(--soft); font-size: 0.93rem; line-height: 1.45; display: block; }
+
+      section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
+      h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+      h3 { font-size: 1.15rem; line-height: 1.35; }
+      .lead { color: var(--soft); max-width: 42rem; margin-top: 0.8rem; }
+
+      .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 3.5rem; margin-top: 2.5rem; }
+      .work p { color: var(--soft); margin-top: 0.4rem; }
+
+      .job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 2.5rem; padding-block: 1.8rem; border-top: 1px solid var(--line); }
+      .jobs { margin-top: 2rem; }
+      .job:first-child { border-top: 0; padding-top: 0; }
+      .when { color: var(--soft); font-variant-numeric: tabular-nums; }
+      .where { color: var(--soft); }
+      .job ul { margin-top: 0.7rem; max-width: 44rem; }
+      .job li { padding-left: 1.1rem; position: relative; margin-top: 0.35rem; }
+      .job li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.4rem; height: 2px; background: var(--accent); }
+
+      dl { margin-top: 2rem; }
+      dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 2.5rem; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+      dl div:first-child { border-top: 0; }
+      dt { font-weight: 600; }
+      dd { color: var(--soft); }
+
+      .contact ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 1.8rem; font-weight: 500; }
+      footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95rem; }
+
+      @media (max-width: 56rem) {
+        .hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 3rem; }
+        .work { grid-template-columns: minmax(0, 1fr); }
+        section { padding-block: 3rem; }
       }
-      .text-o-50 {
-        opacity: 50%;
+      @media (max-width: 40rem) {
+        header nav a:not(.keep) { display: none; }
+        .job, dl div { grid-template-columns: minmax(0, 1fr); }
       }
-      .circle {
-        width: 100%;
-        height: 100%;
-        border-radius: 100%;
-      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
-    <section class="bg-black min-h-screen text-white">
-      <div class="w-full py-5 mx-auto">
-        <navbar
-          class="flex fixed w-full px-5 bg-black top-0 font-[600] justify-between py-5"
-        >
-          <div class="uppercase">
-            <a href="https://www.linkedin.com/in/min-kaung-htet-567920151">
-              hire me
-            </a>
-          </div>
-          <a href="https://github.com/kaunghtett">
-            <i class="fa-brands fa-github fa-2x"></i>
-          </a>
-          <!-- <div class=""><i class="fa-solid fa-bars text-3xl"></i></div>
-                <i class="fa-solid fa-xmark hidden"></i> -->
-        </navbar>
+    <header>
+      <div class="wrap">
+        <a class="name" href="#top">Min Kaung Htet</a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a class="keep" href="#contact">Contact</a>
+        </nav>
       </div>
+    </header>
 
-      <div
-        class="max-w-[100%] md:max-w-[100%] flex justify-center items-center"
-      >
-        <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-        <lottie-player
-          src="https://assets2.lottiefiles.com/packages/lf20_wdhfjhyc.json"
-          background="transparent"
-          speed="1"
-          style="width: 500px; height: 500px"
-          loop
-          autoplay
-        ></lottie-player>
-      </div>
-      <div
-        class="max-w-[90%] md:max-w-[40%] mx-auto flex justify-center items-center"
-      >
-        <div class="text-center">
-          <p
-            class="text-3xl font-bold py-5 wow animate__animated animate__flipInX"
-          >
-            Hello I'm <br class="md:hidden block" />
-            Min Kaung Htet.
-          </p>
-          <p class="text-lg wow animate__animated animate__fadeInUpBig">
-            I have over 5 years of experience in the Web Development Field. I am
-            currently working as a Full-Stack Web Developer at Greenovator
-            Company. My current tech stacks are PHP ( Laravel) , Node Js, Vue
-            Js, React Js, MySQL and NoSql.
-          </p>
-        </div>
-      </div>
-    </section>
-    <section class="bg-secondary hidden py-10">
-      <div
-        class="max-w-[90%] mx-auto flex flex-col md:flex-row justify-around leading-7"
-      >
-        <div class="pr-5 text-right font-bold"></div>
-        <div class="pr-5"></div>
-        <div class="pr-5"></div>
-      </div>
-    </section>
-    <section class="bg-secondary py-10">
-      <p
-        class="title underline text-3xl text-center mb-10 wow animate__animated animate__heartBeat"
-      >
-        WORK EXPERIENCES
-      </p>
-      <div
-        class="max-w-[35%] mx-auto flex flex-col text-center justify-between items-center"
-      >
-        <div class="wow animate__animated animate__fadeInLeft">
-          <div class="font-bold py-5">
-            <p class="text-xl">Greenovator</p>
-            <p class="text-sm">Senior Fullstack Developer</p>
-          </div>
-          <div class="font-bold py-5">
-            <p class="text-xl">uab background</p>
-            <p class="text-sm">PHP Web Developer</p>
-          </div>
-          <div class="font-bold py-5">
-            <p class="text-xl">MM Digital Solutions</p>
-            <p class="text-sm">Fullstack Developer</p>
-          </div>
-        </div>
-        <div class="wow animate__animated animate__fadeInRight">
-          <div class="font-bold py-5">
-            <p class="text-xl">The Mighty Myanmar</p>
-            <p class="text-sm">Junior Web Developer</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="mt-10 py-10">
-      <div class="max-w-[80%] mx-auto text-center">
-          <p class="text-3xl font-extrabold tracking-widest mb-10">TECH STACKS</p>
-          <div class="flex flex-col md:flex-row justify-around">
-              <div class="mb-10 md:mb-0">
-                  <p class="text-2xl font-bold underline mb-5">Frontend</p>
-                  <p>Vue.js</p>
-                  <p>React.js</p>
-              </div>
-              <div class="mb-10 md:mb-0">
-                  <p class="text-2xl font-bold underline mb-5">Backend</p>
-                  <p>PHP (Laravel)</p>
-                  <p>Node.js</p>
-                  <p>Nest Js</p>
-                  <p>MySQL</p>
-                  <p>NoSQL</p>
-              </div>
-              <div>
-                  <p class="text-2xl font-bold underline mb-5">DevOps</p>
-                  <p>Digital Ocean</p>
-                  <p>AWS</p>
-                  <p>S3</p>
-                  <p>Elastic Search</p>
-              </div>
-          </div>
-      </div>
-  </section>
-    <section class="mt-10 py-10">
-      <div
-        class="max-w-[80%] wow animate__animated animate__fadeIn md:max-w-[55%] mx-auto text-center"
-      >
-        <div class="text-3xl underline mb-10">CAREER OBJECTIVE</div>
+    <main id="top">
+      <div class="wrap hero">
         <div>
-          <p class="mb-10 font-[500]">
-            A resourceful individual with a proven track record in implementing
-            successful web projects. Seeking the role of Full-Stack Developer at
-            Greenovator to utilise my 5 years of web development experience in
-            developing projects through multiple techniques and problem solving
-            skills for the growth of the organisation as well as to enhance my
-            knowledge about new and emerging trends in the IT sector.
+          <h1>I build banking backends that move money safely and account for every transaction.</h1>
+          <p>
+            I'm a senior backend engineer at a digital bank, working on mobile
+            payments, merchant gateways, crypto-backed loans and stablecoin
+            transfers with NestJS and Node.js. I take projects from architecture
+            through to production.
           </p>
-          <button
-            class="tracking-wider font-bold border-2 border-black px-5 py-3"
-          >
-            <a href="https://www.linkedin.com/in/min-kaung-htet-567920151">
-              HIRE ME
-            </a>
-          </button>
+          <div class="actions">
+            <a class="btn main" href="MinKaungHtet-CV.pdf">Download CV (PDF)</a>
+            <a class="btn" href="mailto:minkaunghtet30@gmail.com">Email me</a>
+          </div>
+          <p class="open">Open to new roles: Bangkok hybrid, or remote.</p>
         </div>
+        <figure>
+          <figcaption>
+            <strong>One outgoing USDT transfer</strong>
+            A simplified example of event sourcing. Each step is stored as a
+            permanent record, so any transaction can be traced later.
+          </figcaption>
+          <ol class="log" style="padding:0;list-style:none">
+            <li><code>transfer.requested</code><span>Customer and destination address verified</span></li>
+            <li><code>limits.checked</code><span>Within the transaction limit, cooling period over</span></li>
+            <li><code>fee.calculated</code><span>Fee fixed before anything is sent</span></li>
+            <li><code>transfer.confirmed</code><span>Confirmed on the Polygon blockchain</span></li>
+            <li><code>ledger.reconciled</code><span>On-chain and bank records match</span></li>
+          </ol>
+        </figure>
       </div>
-    </section>
-    <section class="mt-10 py-10">
-      <div class="max-w-[50%] mx-auto text-center">
-        <p class="text-3xl font-extrabold tracking-widest">CONTACT</p>
-        <div class="mt-10 font-bold">
-          <a class="mb-10" href="email:minkaunghtet.tech@gamil.com">
-            minkaunghtet.tech@gamil.com
-          </a>
-          <a
-            href="phone:+660970137635
-            "
-          >
-            <p>+66 0970 137 635</p>
-          </a>
-        </div>
-        <div class="icons flex justify-center items-center mt-5 text-3xl">
-          <a href="https://www.linkedin.com/in/min-kaung-htet-567920151">
-            <i class="fa-brands fa-linkedin mr-5"></i>
-          </a>
-          <a href="https://github.com/kaunghtett">
-            <i class="fa-brands fa-github"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-    <footer class="py-5 text-o-50 text-sm text-center">minkaunghtet</footer>
 
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/fontawesome.min.js"
-      integrity="sha512-j3gF1rYV2kvAKJ0Jo5CdgLgSYS7QYmBVVUjduXdoeBkc4NFV4aSRTi+Rodkiy9ht7ZYEwF+s09S43Z1Y+ujUkA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script>
-      new WOW().init();
-    </script>
+      <section id="work">
+        <div class="wrap">
+          <h2>What I've built at the bank</h2>
+          <p class="lead">
+            In finance, a bug can cost a customer their money. I design for
+            that first: controlled access, limits on risky actions, and a full
+            audit trail.
+          </p>
+          <div class="work">
+            <div>
+              <h3>Mobile banking payments</h3>
+              <p>Security-first architecture on NestJS, MongoDB and Redis. Event sourcing makes every transaction immutable, traceable and auditable.</p>
+            </div>
+            <div>
+              <h3>Merchant payment gateway</h3>
+              <p>APIs that let merchants accept one-time and recurring payments, issue refunds and receive payouts, with versioning that makes outdated clients upgrade.</p>
+            </div>
+            <div>
+              <h3>Stablecoin transfers</h3>
+              <p>USDT deposits and withdrawals on Polygon, with address verification, automated fees, and reconciliation between on-chain and bank records.</p>
+            </div>
+            <div>
+              <h3>Crypto-backed lending</h3>
+              <p>A loan engine that watches collateral against market prices, issues margin calls, and liquidates loans when risk limits are breached.</p>
+            </div>
+            <div>
+              <h3>Fraud and access controls</h3>
+              <p>Transaction limits and cooling periods to reduce account-takeover losses. Keycloak sign-on and role-based access tie each manual staff action to a named person.</p>
+            </div>
+            <div>
+              <h3>Running it in production</h3>
+              <p>k6 load tests to validate resilience, Grafana and Kubernetes to find and resolve incidents, and safeguards that stop duplicate processing from overwriting financial records.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="wrap">
+          <h2>Experience</h2>
+          <div class="jobs">
+            <article class="job">
+              <p class="when">Mar 2024 – Present</p>
+              <div>
+                <h3>FinTech Senior Backend Developer</h3>
+                <p class="where">Digital bank (name confidential), Thailand, remote</p>
+                <ul>
+                  <li>Build the payment, lending and stablecoin systems described above.</li>
+                  <li>Lead technical decisions on architecture, database design and API specifications.</li>
+                  <li>Mentor developers, review code and set the team's coding standards.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">Mar 2020 – Feb 2026</p>
+              <div>
+                <h3>Senior Backend Web Developer</h3>
+                <p class="where">Greenovator, Yangon. Full-stack Web Developer until Oct 2022</p>
+                <ul>
+                  <li>Led development of agriculture platforms used by farmers and agribusinesses.</li>
+                  <li>Built Farm Suite (Laravel, MySQL, Docker), with data versioning so the mobile app works offline and syncs later.</li>
+                  <li>Built Greenway's real-time chat with Express.js and Socket.IO.</li>
+                  <li>Cut response times by 40% through database query optimisation.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">Jan 2021 – Oct 2021</p>
+              <div>
+                <h3>FinTech Backend Developer</h3>
+                <p class="where">uab bank, Yangon</p>
+                <ul>
+                  <li>Developed the uab Marketplace platform for merchant transactions.</li>
+                  <li>Built and maintained secure banking APIs, working with the security team on data protection.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">Jan 2019 – Feb 2020</p>
+              <div>
+                <h3>Web Developer</h3>
+                <p class="where">MM Digital Solutions, Yangon</p>
+                <ul>
+                  <li>Delivered MediBox (doctor booking), Fungry (food delivery with Google Maps) and a multi-tenant learning management system.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">Jun 2018 – Dec 2018</p>
+              <div>
+                <h3>Junior Web Developer</h3>
+                <p class="where">The Mighty Myanmar Travel, Yangon</p>
+                <ul>
+                  <li>Developed a tour package management system with Laravel and jQuery.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <p class="when">Freelance</p>
+              <div>
+                <h3>KiloTaxi and EzyPet</h3>
+                <ul>
+                  <li>KiloTaxi: a ride-hailing backend with real-time driver matching, on NestJS, Socket.IO, PostgreSQL and AWS.</li>
+                  <li>EzyPet: a pet owner community with search and matching for lost pets.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="wrap">
+          <h2>Skills and education</h2>
+          <dl>
+            <div><dt>Backend</dt><dd>NestJS, Node.js, Express.js, TypeScript, JavaScript, PHP, Laravel</dd></div>
+            <div><dt>Architecture</dt><dd>Event sourcing, microservices, REST API design, real-time systems, database design</dd></div>
+            <div><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, Redis, DynamoDB, Elasticsearch</dd></div>
+            <div><dt>Security</dt><dd>Keycloak, role-based access control, audit logging</dd></div>
+            <div><dt>Cloud and operations</dt><dd>AWS (EC2, S3, SQS, Lambda), Docker, Kubernetes, Grafana, k6, DigitalOcean, Google Cloud</dd></div>
+            <div><dt>Frontend</dt><dd>Vue.js, React</dd></div>
+            <div><dt>Education</dt><dd>Higher National Diploma in IT, NCC Education<br />Diploma in IT, National Management Degree College</dd></div>
+            <div><dt>Certificates</dt><dd>Advanced Node.js and Node.js Essential Training, LinkedIn Learning, 2023<br />Web Professional Advance, Myanmar Links, 2018<br />Web Development Full-Term Course, PADC</dd></div>
+            <div><dt>Languages</dt><dd>Burmese (native), English (professional working proficiency)</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <h2>Hiring for a backend that handles money?</h2>
+          <p class="lead">
+            Send me the role and what you're building. I'm based in Chiang Mai
+            and can work hybrid in Bangkok or fully remote.
+          </p>
+          <ul>
+            <li><a href="mailto:minkaunghtet30@gmail.com">minkaunghtet30@gmail.com</a></li>
+            <li><a href="tel:+66970137635">+66 97 013 7635</a></li>
+            <li><a href="https://www.linkedin.com/in/min-kaung-htet-567920151">LinkedIn</a></li>
+            <li><a href="https://github.com/kaunghtett">GitHub</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap">Min Kaung Htet, Chiang Mai, Thailand</div></footer>
   </body>
 </html>
