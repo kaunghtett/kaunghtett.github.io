@@ -88,8 +88,19 @@
       h3 { font-size: 1.15rem; line-height: 1.35; }
       .lead { color: var(--soft); max-width: 42rem; margin-top: 0.8rem; }
 
-      .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 3.5rem; margin-top: 2.5rem; }
+      .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 3rem; margin-top: 2.5rem; }
       .work p { color: var(--soft); margin-top: 0.4rem; }
+
+      .projects { margin-top: 2.5rem; }
+      .project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0.8rem 3rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+      .project h3 { font-size: 1.35rem; letter-spacing: -0.01em; }
+      .project .stack { margin-top: 0.6rem; font-size: 0.95rem; }
+      .flow { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; margin-top: 1.1rem; padding: 0; list-style: none; }
+      .flow li { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.8rem; font-size: 0.95rem; font-weight: 500; }
+      .flow li:not(:last-child)::after { content: "→" / ""; position: absolute; right: -1.65rem; top: 0.4rem; color: var(--accent); }
+
+      .flow.parts { gap: 0.6rem; }
+      .flow.parts li::after { display: none; }
 
       .job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 2.5rem; padding-block: 1.8rem; border-top: 1px solid var(--line); }
       .jobs { margin-top: 2rem; }
@@ -111,12 +122,14 @@
 
       @media (max-width: 56rem) {
         .hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 3rem; }
-        .work { grid-template-columns: minmax(0, 1fr); }
+        .work, .project { grid-template-columns: minmax(0, 1fr); }
         section { padding-block: 3rem; }
       }
       @media (max-width: 40rem) {
         header nav a:not(.keep) { display: none; }
         .job, dl div { grid-template-columns: minmax(0, 1fr); }
+        .flow:not(.parts) { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+        .flow li:not(:last-child)::after { content: "↓" / ""; right: auto; left: 0.9rem; top: calc(100% + 0.05rem); }
       }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
@@ -126,7 +139,7 @@
       <div class="wrap">
         <a class="name" href="#top">Min Kaung Htet</a>
         <nav aria-label="Main">
-          <a href="#work">Work</a>
+          <a href="#work">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a class="keep" href="#contact">Contact</a>
@@ -168,36 +181,101 @@
 
       <section id="work">
         <div class="wrap">
-          <h2>What I've built at the bank</h2>
+          <h2>Selected projects</h2>
+          <p class="lead">
+            Bank work is described without screenshots or the employer's name,
+            because it is confidential.
+          </p>
+          <div class="projects">
+            <article class="project">
+              <div>
+                <h3>Merchant payment gateway</h3>
+                <p class="where">Digital bank</p>
+                <p class="stack">NestJS, Node.js, TypeScript</p>
+              </div>
+              <div>
+                <p>The full gateway that lets merchants take payments, from the first charge to getting their money out. Versioned APIs make outdated clients upgrade.</p>
+                <ul class="flow parts"><li>One-time payments</li><li>Recurring payments</li><li>Refunds</li><li>Merchant payouts</li></ul>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>USDT deposits and withdrawals</h3>
+                <p class="where">Digital bank</p>
+                <p class="stack">NestJS, Polygon</p>
+              </div>
+              <div>
+                <p>Stablecoin deposits and withdrawals for bank customers, with on-chain movements reconciled against the bank's own records.</p>
+                <ol class="flow"><li>Address verified</li><li>Fee calculated</li><li>Sent on Polygon</li><li>Records reconciled</li></ol>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>Crypto-backed loans</h3>
+                <p class="where">Digital bank</p>
+                <p class="stack">NestJS, Node.js, TypeScript</p>
+              </div>
+              <div>
+                <p>A lending engine that lets customers borrow USD against crypto. It checks collateral against market prices, issues margin calls, and liquidates loans when risk limits are breached.</p>
+                <ol class="flow"><li>Collateral priced</li><li>Margin call</li><li>Liquidation at the risk limit</li></ol>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>Greenway</h3>
+                <p class="where">Greenovator</p>
+                <p class="stack">Laravel, Vue.js, Express.js, Socket.IO</p>
+              </div>
+              <div>
+                <p>A farming app with 100K+ downloads and a 4.5 rating on Google Play. I built its real-time chat, web pages and mobile APIs.</p>
+                <ol class="flow"><li>Message sent</li><li>Socket server</li><li>Delivered in real time</li></ol>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>Farm Suite</h3>
+                <p class="where">Greenovator</p>
+                <p class="stack">Laravel, MySQL, Docker, S3</p>
+              </div>
+              <div>
+                <p>A farm management platform. Its data is versioned, so the mobile app keeps working offline and syncs later.</p>
+                <ol class="flow"><li>Work offline</li><li>Changes versioned</li><li>Sync when connected</li></ol>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>uab pay Marketplace</h3>
+                <p class="where">uab bank</p>
+                <p class="stack">PHP</p>
+              </div>
+              <div>
+                <p>The marketplace and merchant payments side of a Myanmar bank. I built and supported the APIs its merchants use.</p>
+                <ul class="flow parts"><li>Merchant payments</li><li>Marketplace</li><li>Merchant APIs</li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach">
+        <div class="wrap">
+          <h2>How I keep money safe</h2>
           <p class="lead">
             In finance, a bug can cost a customer their money. I design for
-            that first: controlled access, limits on risky actions, and a full
-            audit trail.
+            that first.
           </p>
           <div class="work">
             <div>
-              <h3>Mobile banking payments</h3>
-              <p>Security-first architecture on NestJS, MongoDB and Redis. Event sourcing makes every transaction immutable, traceable and auditable.</p>
+              <h3>Every transaction is traceable</h3>
+              <p>Event sourcing on NestJS, MongoDB and Redis makes each payment immutable and auditable, with safeguards against duplicate processing.</p>
             </div>
             <div>
-              <h3>Merchant payment gateway</h3>
-              <p>APIs that let merchants accept one-time and recurring payments, issue refunds and receive payouts, with versioning that makes outdated clients upgrade.</p>
+              <h3>Risky actions are limited</h3>
+              <p>Transaction limits and cooling periods reduce account-takeover losses. Keycloak sign-on and role-based access tie each manual staff action to a named person.</p>
             </div>
             <div>
-              <h3>Stablecoin transfers</h3>
-              <p>USDT deposits and withdrawals on Polygon, with address verification, automated fees, and reconciliation between on-chain and bank records.</p>
-            </div>
-            <div>
-              <h3>Crypto-backed lending</h3>
-              <p>A loan engine that watches collateral against market prices, issues margin calls, and liquidates loans when risk limits are breached.</p>
-            </div>
-            <div>
-              <h3>Fraud and access controls</h3>
-              <p>Transaction limits and cooling periods to reduce account-takeover losses. Keycloak sign-on and role-based access tie each manual staff action to a named person.</p>
-            </div>
-            <div>
-              <h3>Running it in production</h3>
-              <p>k6 load tests to validate resilience, Grafana and Kubernetes to find and resolve incidents, and safeguards that stop duplicate processing from overwriting financial records.</p>
+              <h3>It holds up in production</h3>
+              <p>I validate resilience with k6 load tests, then use Grafana and Kubernetes to find and resolve incidents.</p>
             </div>
           </div>
         </div>
@@ -214,7 +292,8 @@
                 <p class="where">Digital bank (name confidential), Thailand, remote</p>
                 <ul>
                   <li>Build the payment, lending and stablecoin systems described above.</li>
-                  <li>Lead technical decisions on architecture, database design and API specifications.</li>
+                  <li>Work hands-on: write the backend code, design the databases, and use ToolJet (low-code) for internal tools.</li>
+                  <li>Lead technical decisions on architecture and API specifications.</li>
                   <li>Mentor developers, review code and set the team's coding standards.</li>
                 </ul>
               </div>
@@ -227,7 +306,7 @@
                 <ul>
                   <li>Led development of agriculture platforms used by farmers and agribusinesses.</li>
                   <li>Built Farm Suite (Laravel, MySQL, Docker), with data versioning so the mobile app works offline and syncs later.</li>
-                  <li>Built real-time chat, web pages and mobile APIs for <a href="https://play.google.com/store/apps/details?id=greenway_myanmar.org">Greenway</a>, a farming app with 100K+ downloads on Google Play.</li>
+                  <li>Built real-time chat, web pages and mobile APIs for Greenway, a farming app with 100K+ downloads on Google Play.</li>
                   <li>Designed the main APIs for the Greenway Business dashboard, and built Asein Yone Mat Tan, a module-based product for agri-tech companies.</li>
                   <li>Cut response times by 40% through database query optimisation.</li>
                 </ul>
@@ -239,8 +318,8 @@
                 <h3>FinTech Backend Developer</h3>
                 <p class="where">uab bank, Yangon</p>
                 <ul>
-                  <li>Developed the uab Marketplace platform for merchant transactions.</li>
-                  <li>Built and maintained secure banking APIs, working with the security team on data protection.</li>
+                  <li>Worked mainly on merchant payments and the uab pay Marketplace.</li>
+                  <li>Built and supported the merchant APIs, working with the security team on data protection.</li>
                 </ul>
               </div>
             </article>
@@ -270,7 +349,7 @@
               <div>
                 <h3>KiloTaxi and EzyPet</h3>
                 <ul>
-                  <li>KiloTaxi: a ride-hailing backend with real-time driver matching and distance-based fares, on NestJS, Socket.IO, PostgreSQL and AWS.</li>
+                  <li>KiloTaxi: built phase 1 of a ride-hailing backend, with real-time driver matching and distance-based fares, on NestJS, Socket.IO, PostgreSQL and AWS.</li>
                   <li>EzyPet: a pet owner community with search and matching for lost pets, on Laravel.</li>
                 </ul>
               </div>
@@ -289,7 +368,7 @@
             <div><dt>Security</dt><dd>Keycloak, role-based access control, audit logging</dd></div>
             <div><dt>Cloud and operations</dt><dd>AWS (EC2, S3, SQS, Lambda), Docker, Kubernetes, Grafana, DigitalOcean, Google Cloud</dd></div>
             <div><dt>Testing</dt><dd>Jest, k6 load testing</dd></div>
-            <div><dt>Frontend</dt><dd>Vue.js, React, Next.js</dd></div>
+            <div><dt>Frontend and low-code</dt><dd>Vue.js, React, Next.js, ToolJet</dd></div>
             <div><dt>Education</dt><dd>Higher National Diploma in IT, KMD (awarded by NCC Education), 2022 – 2023<br />Diploma in IT, National Management Degree College, 2015 – 2016</dd></div>
             <div><dt>Certificates</dt><dd>Advanced Node.js and Node.js Essential Training, LinkedIn Learning, 2023<br />Web Professional Advance, Myanmar Links, 2018<br />Web Development Full-Term Course, PADC</dd></div>
             <div><dt>Languages</dt><dd>Burmese (native), English (professional working proficiency)</dd></div>

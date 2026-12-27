@@ -56,10 +56,10 @@
       <p><strong>Architecture:</strong> Event sourcing, microservices, REST API design, real-time systems (Socket.IO), database design</p>
       <p><strong>Data:</strong> MongoDB, PostgreSQL, MySQL, Redis, DynamoDB, Elasticsearch</p>
       <p><strong>Security:</strong> Keycloak, single sign-on, role-based access control (RBAC), audit logging</p>
-      <p><strong>Cloud and operations:</strong> AWS (EC2, S3, SQS, Lambda), Docker, Kubernetes, Grafana, DigitalOcean, Google Cloud</p>
+      <p><strong>Cloud and operations:</strong> AWS (EC2, S3, SQS, Lambda), Docker, Kubernetes, Grafana, DigitalOcean, GCP</p>
       <p><strong>Testing:</strong> Jest, k6 load testing</p>
-      <p><strong>Fintech:</strong> Payment gateways, crypto-backed lending, USDT on Polygon, reconciliation, anti-money laundering (AML)</p>
-      <p><strong>Frontend:</strong> Vue.js, React, Next.js</p>
+      <p><strong>Fintech:</strong> Payment gateways, crypto-backed lending, USDT on Polygon, reconciliation, AML</p>
+      <p><strong>Frontend and low-code:</strong> Vue.js, React, Next.js, ToolJet</p>
     </div>
 
     <h2>Experience</h2>
@@ -68,16 +68,17 @@
       <p class="org">Digital bank (name confidential), Thailand, remote</p>
       <ul>
         <li>Designed the security-first backend architecture for a mobile banking payment system, using event sourcing so every transaction is immutable, traceable and auditable.</li>
-        <li>Built payment gateway APIs for merchants to accept one-time and recurring payments, issue refunds and receive payouts, with versioning that makes outdated clients upgrade.</li>
+        <li>Built the merchant payment gateway end to end: one-time and recurring payments, refunds, payouts, and versioned APIs that make outdated clients upgrade.</li>
         <li>Developed USDT deposit and withdrawal flows on Polygon with address verification, automated fee calculation, and reconciliation of on-chain and bank records.</li>
         <li>Built a crypto-backed lending engine that monitors collateral against market prices, issues margin calls and liquidates loans when risk limits are breached.</li>
         <li>Added transaction limits and cooling periods on outgoing payments to reduce fraud and account-takeover losses.</li>
         <li>Secured staff operations with Keycloak single sign-on and role-based access, tying every manual action to a named, authorised user.</li>
         <li>Implemented audit logging across lending and payments, and safeguards that stop duplicate processing from overwriting financial records.</li>
         <li>Validated resilience with k6 load tests and monitored production with Grafana and Kubernetes to resolve incidents.</li>
-        <li>Lead technical decisions on architecture, database design and API specifications; mentor developers and review code.</li>
+        <li>Work hands-on: write the backend code, design the databases, and use ToolJet (low-code) for internal tools.</li>
+        <li>Lead technical decisions on architecture and API specifications; mentor developers and review code.</li>
       </ul>
-      <p class="tech">NestJS, Node.js, TypeScript, MongoDB, Redis, AWS SQS, Keycloak, Kubernetes, Grafana, k6, Polygon</p>
+      <p class="tech">NestJS, Node.js, TypeScript, MongoDB, Redis, AWS SQS, Keycloak, Kubernetes, Grafana, k6, Polygon, ToolJet</p>
     </div>
 
     <div class="job">
@@ -87,7 +88,7 @@
       <ul>
         <li>Led development of agriculture platforms for farmers and agribusinesses, with REST APIs serving web dashboards and mobile apps.</li>
         <li>Built Farm Suite, a farm management platform with data versioning so the mobile app works offline and syncs later (Laravel, MySQL, Docker).</li>
-        <li>Built real-time chat, web pages and mobile APIs for <a href="https://play.google.com/store/apps/details?id=greenway_myanmar.org">Greenway</a>, a farming app with 100K+ downloads on Google Play (Laravel, Vue.js, Express.js, Socket.IO).</li>
+        <li>Built real-time chat, web pages and mobile APIs for Greenway, a farming app with 100K+ downloads on Google Play (Laravel, Vue.js, Express.js, Socket.IO).</li>
         <li>Designed the main APIs for the Greenway Business dashboard, and built Asein Yone Mat Tan, a module-based product for agri-tech companies (Laravel, Vue.js, Node.js).</li>
         <li>Built the Agrigrapher dashboard and its mobile API (Next.js, Firebase, NestJS).</li>
         <li>Cut response times by 40% through database query optimisation.</li>
@@ -98,8 +99,8 @@
       <div class="top"><h3>FinTech Backend Developer</h3><span>Jan 2021 – Oct 2021</span></div>
       <p class="org">uab bank, Yangon, Myanmar</p>
       <ul>
-        <li>Developed the uab Marketplace platform for merchant transactions.</li>
-        <li>Built and maintained secure banking APIs, and worked with the security team on data protection measures.</li>
+        <li>Worked mainly on merchant payments and the uab pay Marketplace.</li>
+        <li>Built and supported the merchant APIs, and worked with the security team on data protection measures.</li>
       </ul>
     </div>
 
@@ -124,7 +125,7 @@
 
     <h2>Freelance projects</h2>
     <ul>
-      <li><strong>KiloTaxi:</strong> ride-hailing backend with real-time driver and passenger matching and distance-based fares (NestJS, Socket.IO, PostgreSQL, AWS Lambda, DynamoDB).</li>
+      <li><strong>KiloTaxi:</strong> built phase 1 of a ride-hailing backend, with real-time driver and passenger matching and distance-based fares (NestJS, Socket.IO, PostgreSQL, AWS Lambda, DynamoDB).</li>
       <li><strong>EzyPet:</strong> community platform for pet owners, with search and matching to help recover lost pets (Laravel).</li>
     </ul>
 
